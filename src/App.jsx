@@ -5,7 +5,6 @@ import { ToastContainer } from 'react-toastify';
 import {
   NavBar,
   SideNav,
-  Login,
   Signup,
   VerifyEmail,
   ResetPassword,
@@ -50,7 +49,7 @@ export default function App() {
       <SideNav config={config} />
       <ToastContainer position="bottom-right" theme="dark" />
       <Routes>
-        <Route path="/" element={<Login config={config} />} />
+        <Route path="/" element={<AvatarConnect apiUrl={config.apiUrl} />} />
         <Route path="/signup" element={<Signup config={config} />} />
         <Route path="/verify-email" element={<VerifyEmail config={config} />} />
         <Route path="/forgot-password" element={<ForgotPassword config={config} />} />
