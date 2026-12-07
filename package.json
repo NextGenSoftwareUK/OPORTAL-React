@@ -10,17 +10,18 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@oasisomniverse/react": "^1.0.0",
+    "@oasisomniverse/react": "https://codeload.github.com/NextGenSoftwareUK/OASIS-React-UI-Component-Library/tar.gz/1e053c9f16ca7faca56bcb252c53a5543111d073",
+    "axios": "^1.6.7",
+    "bootstrap": "^5.3.2",
+    "font-awesome": "^4.7.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.22.0",
-    "react-toastify": "^10.0.0",
-    "bootstrap": "^5.3.2",
-    "font-awesome": "^4.7.0",
-    "axios": "^1.6.7"
+    "react-toastify": "^10.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",
+    "sass-embedded": "1.108.2",
     "vite": "^5.1.4"
   }
 }
