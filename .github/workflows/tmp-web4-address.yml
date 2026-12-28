@@ -1,0 +1,23 @@
+name: tmp web4 address
+on:
+  push:
+    branches: [tmp/web4-address]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - name: A dev build uses dev
+        env:
+          VITE_OASIS_API_URL: https://dev.api.web4.oasisomniverse.one
+        run: npm run build && grep -rl "https://dev.api.web4.oasisomniverse.one" dist/assets
+      - name: A live build uses live
+        env:
+          VITE_OASIS_API_URL: https://api.web4.oasisomniverse.one
+        run: npm run build && grep -rl "https://api.web4.oasisomniverse.one" dist/assets
