@@ -39,7 +39,10 @@ import {
 } from '@oasisomniverse/react';
 
 const config = {
-  apiUrl: import.meta.env.VITE_OASIS_API_URL || 'https://api.web4.oasisomniverse.one',
+  // Only our own live site defaults to live; dev.* uses dev; any other copy calls itself.
+  apiUrl: import.meta.env.VITE_OASIS_API_URL
+    || (window.location.hostname === 'react.oportal.oasisomniverse.one' ? 'https://api.web4.oasisomniverse.one'
+      : /^dev\.|-dev\.vercel\.app$/i.test(window.location.hostname) ? 'https://dev.api.web4.oasisomniverse.one' : window.location.origin),
 };
 
 export default function App() {
